@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Nyår 2026 — Halv åtta hos mig med twist." />
+    <title>Nyår 2026 · Halv åtta med twist</title>
+    <style>
+      html,
+      body {
+        background: #0a0608;
+      }
+      .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: #0a0608;
+      }
+      .photo-card__motion,
+      .hero__kicker,
+      .hero__title,
+      .hero__subtitle,
+      .hero__bg-text {
+        opacity: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .photo-card__motion,
+        .hero__kicker,
+        .hero__title,
+        .hero__subtitle,
+        .hero__bg-text {
+          opacity: 1;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        .photo-card__motion,
+        .hero__kicker,
+        .hero__title,
+        .hero__subtitle,
+        .hero__bg-text {
+          opacity: 1 !important;
+        }
+      </style>
+    </noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__ring"></div>
+      <span class="loader__text">Värmer ugnen</span>
+    </div>
+
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="marquee-track" aria-hidden="true">
+      <div class="marquee-inner">
+        <span>Halv åtta</span><span>·</span><span>med twist</span><span>·</span>
+        <span>fyra portioner</span><span>·</span><span>max presentation</span><span>·</span>
+        <span>Halv åtta</span><span>·</span><span>med twist</span><span>·</span>
+        <span>fyra portioner</span><span>·</span><span>max presentation</span><span>·</span>
+      </div>
+    </div>
+
+    <header class="header">
+      <span class="header__badge">Inbjudan</span>
+      <a href="#regler" class="header__link">Till reglerna</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__bg-text" aria-hidden="true">2026</div>
+
+        <div class="hero__photos" data-hero-parallax>
+          <div class="hero__photo-cluster">
+          <figure class="photo-card photo-card--1" data-depth="0.08">
+            <div class="photo-card__motion">
+              <div class="photo-card__frame">
+                <img src="/img/lollo.jpg" alt="Lollo" width="480" height="480" loading="eager" />
+              </div>
+            </div>
+          </figure>
+          <figure class="photo-card photo-card--2" data-depth="0.14">
+            <div class="photo-card__motion">
+              <div class="photo-card__frame">
+                <img src="/img/peppe.jpg" alt="Peppe" width="600" height="800" loading="eager" />
+              </div>
+            </div>
+          </figure>
+          <figure class="photo-card photo-card--3" data-depth="0.1">
+            <div class="photo-card__motion">
+              <div class="photo-card__frame">
+                <img src="/img/sofia.jpg" alt="Sofia" width="480" height="480" loading="eager" />
+              </div>
+            </div>
+          </figure>
+          <figure class="photo-card photo-card--4" data-depth="0.12">
+            <div class="photo-card__motion">
+              <div class="photo-card__frame">
+                <img src="/img/jim.jpg" alt="Jim" width="480" height="640" loading="eager" />
+              </div>
+            </div>
+          </figure>
+          </div>
+        </div>
+
+        <div class="hero__copy">
+          <p class="hero__kicker">Du är bjuden</p>
+          <h1 class="hero__title" data-split-title>Nyår 2026</h1>
+          <p class="hero__subtitle" data-split-sub>
+            “Halv åtta hos mig&nbsp;– med twist”
+          </p>
+        </div>
+      </section>
+
+      <section class="pitch">
+        <div class="pitch__inner">
+          <p class="pitch__lead reveal-up">
+            “Halv åtta hos mig&nbsp;– med twist”. Var och en får ansvar över en rätt —
+            budget, portioner och presentation avgör.
+          </p>
+          <div class="pitch__stats reveal-up">
+            <div class="stat">
+              <span class="stat__n">1</span>
+              <span class="stat__l">rätt per person</span>
+            </div>
+            <div class="stat">
+              <span class="stat__n">4</span>
+              <span class="stat__l">portioner</span>
+            </div>
+            <div class="stat">
+              <span class="stat__n">∞</span>
+              <span class="stat__l">stilpoäng</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="crew" id="vi">
+        <div class="crew__header reveal-up">
+          <h2>Värdarna</h2>
+          <p>Vi som släpper loss twisten i köket.</p>
+        </div>
+        <div class="crew__grid">
+          <article class="crew-card" data-tilt>
+            <div class="crew-card__img">
+              <img src="/img/lollo.jpg" alt="Lollo ler mot kameran" loading="lazy" />
+            </div>
+            <h3>Lollo</h3>
+          </article>
+          <article class="crew-card" data-tilt>
+            <div class="crew-card__img crew-card__img--tall">
+              <img src="/img/peppe.jpg" alt="Peppe med ost och druvor" loading="lazy" />
+            </div>
+            <h3>Peppe</h3>
+          </article>
+          <article class="crew-card" data-tilt>
+            <div class="crew-card__img">
+              <img src="/img/sofia.jpg" alt="Sofia" loading="lazy" />
+            </div>
+            <h3>Sofia</h3>
+          </article>
+          <article class="crew-card" data-tilt>
+            <div class="crew-card__img crew-card__img--tall">
+              <img src="/img/jim.jpg" alt="Jim" loading="lazy" />
+            </div>
+            <h3>Jim</h3>
+          </article>
+        </div>
+      </section>
+
+      <section class="rules-intro">
+        <div class="rules-intro__inner reveal-up">
+          <h2 class="rules-intro__title">
+            <span class="rules-intro__underline">Några regler</span>
+          </h2>
+          <p>Var och en får ansvar över en rätt. Läs noga — det här är tävling med stil.</p>
+        </div>
+      </section>
+
+      <section class="rules-pin" id="regler" data-rules-section>
+        <div class="rules-pin__sticky">
+          <div class="rules-pin__counter" aria-hidden="true">
+            <span id="rule-current">01</span>
+            <span class="rules-pin__counter-sep">/</span>
+            <span>06</span>
+          </div>
+          <div class="rules-track">
+            <article class="rule-card" data-rule>
+              <span class="rule-card__index">01</span>
+              <p>
+                Budgeten inkluderar alla ingredienser, även garnering och såser.
+              </p>
+            </article>
+            <article class="rule-card" data-rule>
+              <span class="rule-card__index">02</span>
+              <p>
+                Olja, smör, salt och peppar exkluderas från budgeten.
+              </p>
+            </article>
+            <article class="rule-card" data-rule>
+              <span class="rule-card__index">03</span>
+              <p>Dryck ingår inte i matbudgeten.</p>
+            </article>
+            <article class="rule-card" data-rule>
+              <span class="rule-card__index">04</span>
+              <p>Man ska laga fyra riktiga portioner.</p>
+            </article>
+            <article class="rule-card" data-rule>
+              <span class="rule-card__index">05</span>
+              <p>
+                Presentationen är viktig! Uppläggning, kreativitet och smak ska
+                bedömas.
+              </p>
+            </article>
+            <article class="rule-card" data-rule>
+              <span class="rule-card__index">06</span>
+              <p>
+                Köper man något som är större än vad man behöver får man
+                procentuellt räkna av på priset för produkten. T.ex. man köper 1
+                paket pasta men använder bara halva paketet — räkna då av 50% av
+                produktens pris.
+              </p>
+            </article>
+          </div>
+          <div class="rules-pin__bar" aria-hidden="true">
+            <div class="rules-pin__bar-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="finale reveal-up">
+        <h2>Redo för att laga drama?</h2>
+        <p>Mer info kommer — men reglerna gäller redan nu.</p>
+        <div class="finale__glow" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Nyår 2026 · Halv åtta hos oss</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
